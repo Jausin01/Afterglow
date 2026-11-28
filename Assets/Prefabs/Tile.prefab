@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 199249360466117110, guid: 220a33f909fcdc04c95487bf68e0c2ca, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
   coinObj: {fileID: 8426240843239147517}
-  activeSprite: {fileID: 0}
+  activeSprite: {fileID: 199249360466117110, guid: 220a33f909fcdc04c95487bf68e0c2ca, type: 3}
   usedSprite: {fileID: 0}
   exitSprite: {fileID: 0}
 --- !u!1 &8426240843239147517

@@ -40,6 +40,17 @@ public class Tile : MonoBehaviour
         Refresh();
     }
 
+    public void SetActiveSprite(Sprite sprite)
+    {
+        if (sprite == null)
+        {
+            return;
+        }
+
+        activeSprite = sprite;
+        Refresh();
+    }
+
     public void Burn()
     {
         if (State != TileState.Active) return;

@@ -5,14 +5,26 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private SwipeInput swipeInput;
     [SerializeField] private RoomView roomView;
+    [SerializeField] private float moveSpeed = 12f;
 
     public event Action<Tile> Stepped;
     public event Action CoinCollected;
     public event Action ReachedExit;
     public event Action Died;
 
+    public Vector2Int Facing { get; private set; } = Vector2Int.up;
     private Vector2Int gridPos;
     private bool isActive;
+    private Vector3 targetPosition;
+
+    public bool IsMoving
+    {
+        get { return (transform.position - targetPosition).sqrMagnitude > 0.0001f; }
+    }
+    private void Update()
+    {
+        transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
+    }
 
     private void OnEnable()
     {
@@ -27,7 +39,9 @@ public class PlayerController : MonoBehaviour
     public void Spawn(RoomData room)
     {
         gridPos = room.StartPos;
-        transform.position = roomView.GetWorldPos(gridPos);
+        targetPosition = roomView.GetWorldPos(gridPos);
+        transform.position = targetPosition;
+        Facing = Vector2Int.up;
         isActive = true;
     }
 
@@ -45,15 +59,16 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        MoveTo(target);
+        MoveTo(target, direction);
     }
 
-    private void MoveTo(Tile target)
+    private void MoveTo(Tile target, Vector2Int direction)
     {
         roomView.GetTile(gridPos).Burn();
 
         gridPos = target.GridPos;
-        transform.position = roomView.GetWorldPos(gridPos);
+        targetPosition = roomView.GetWorldPos(gridPos);
+        Facing = direction;
 
         ResolveTile(target);
     }

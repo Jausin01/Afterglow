@@ -12,7 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9b1bc460af630f46a0e46424fb22729, type: 3}
   m_Name: Palette_PinkCyan
   m_EditorClassIdentifier: Assembly-CSharp::RoomPalete
-  activeColors: []
+  activeColors:
+  - {r: 0.3509434, g: 0.3509434, b: 0.3509434, a: 0}
+  - {r: 1, g: 0, b: 0, a: 0}
+  - {r: 0.96284467, g: 1, b: 0, a: 0}
+  - {r: 0.14208335, g: 1, b: 0, a: 0}
+  - {r: 0, g: 0.3629605, b: 0.5698112, a: 0}
+  - {r: 0, g: 1, b: 0.6324292, a: 0}
+  - {r: 0.7035954, g: 0, b: 1, a: 0}
+  activeSprites: []
+  brightnessJitter: 0.102
   usedColor: {r: 1, g: 0, b: 0.8912426, a: 1}
-  exitColor: {r: 0, g: 0.84525514, b: 1, a: 1}
+  exitColor: {r: 1, g: 1, b: 1, a: 1}
   startColor: {r: 0.2, g: 1, b: 0.4, a: 1}

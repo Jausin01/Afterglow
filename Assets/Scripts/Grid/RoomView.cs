@@ -81,6 +81,7 @@ public class RoomView : MonoBehaviour
         Tile tile = Instantiate(tilePrefab, transform);
         tile.transform.position = GetWorldPos(pos);
         tile.Initialize(pos, state, room.HasCoin(pos));
+        tile.SetActiveSprite(pallete.GetRandomActiveSprite());
         Color activeColor = pallete.GetRandomActiveColor();
 
         if (pos == room.StartPos)
